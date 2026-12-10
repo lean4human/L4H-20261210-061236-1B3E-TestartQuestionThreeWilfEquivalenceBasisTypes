@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A pattern is a nonempty Cayley permutation, a word whose set of values is $\\{0,\\ldots,M\\}$ for some nonnegative integer $M$. Repeated values are allowed.",
+      "id": "pattern-domain",
+      "lean_fragment": "abbrev TestartQ3Word (n : ℕ) := Fin n → Fin n\n\ndef testartQ3IsCayley {n : ℕ} (word : TestartQ3Word n) : Prop :=\n  ∀ i j : Fin n, j ≤ word i → ∃ h : Fin n, word h = j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_n$ be the set of inversion sequences of length $n$, namely integer sequences $\\sigma$ with $0\\le \\sigma_i<i$ for $1\\le i\\le n$. The set $I_0$ contains the empty sequence.",
+      "id": "inversion-sequence-domain",
+      "lean_fragment": "def testartQ3IsInversion {n : ℕ} (word : TestartQ3Word n) : Prop :=\n  ∀ i : Fin n, word i ≤ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty word $\\tau$ of length $r$ and a word $\\sigma$ of length $n$, write $\\tau\\preceq\\sigma$ if there are positions $1\\le i_1<\\cdots<i_r\\le n$ with $\\tau_a\\le\\tau_b\\iff\\sigma_{i_a}\\le\\sigma_{i_b}$ for all $1\\le a,b\\le r$.",
+      "id": "pattern-containment",
+      "lean_fragment": "  ∃ positions : Fin k → Fin n, StrictMono positions ∧\n    ∀ i j : Fin k, pattern i ≤ pattern j ↔ word (positions i) ≤ word (positions j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a pattern $\\rho$ of length $k$, write\n$$\nA_\\rho(n)=\\#\\{\\sigma\\in I_n:\\rho\\not\\preceq\\sigma\\}.\n$$",
+      "id": "avoidance-count",
+      "lean_fragment": "  exact (Finset.univ.filter (fun word : TestartQ3Word n =>\n    testartQ3IsInversion word ∧ ¬ testartQ3Contains pattern word)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\rho$-minimal inversion sequence is a Cayley permutation $\\sigma\\in I_n$ with $\\rho\\preceq\\sigma$ for which there is no shorter Cayley inversion sequence $\\tau$ with $\\rho\\preceq\\tau\\preceq\\sigma$.",
+      "id": "minimal-containing-sequence",
+      "lean_fragment": "  testartQ3IsInversion word ∧ testartQ3IsCayley word ∧ testartQ3Contains pattern word ∧\n    ¬ ∃ (m : ℕ) (shorter : TestartQ3Word m),\n      m < n ∧ testartQ3IsInversion shorter ∧ testartQ3IsCayley shorter ∧\n        testartQ3Contains pattern shorter ∧ testartQ3Contains shorter word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $B_\\rho(n)$ for the number of $\\rho$-minimal inversion sequences of length $n$.",
+      "id": "minimal-count",
+      "lean_fragment": "noncomputable def testartQ3MinimalCount {k : ℕ} (pattern : TestartQ3Word k) (n : ℕ) :\n    ℕ := by\n  classical\n  exact (Finset.univ.filter (fun word : TestartQ3Word n =>\n    testartQ3IsMinimal pattern word)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=\\operatorname{mdd}(\\rho)=\\max_{1\\le i\\le k}(\\rho_i-i+1)$",
+      "id": "maximum-diagonal-difference",
+      "lean_fragment": "def testartQ3Mdd {k : ℕ} (pattern : TestartQ3Word k) : ℕ :=\n  Finset.univ.sup (fun i : Fin k => (pattern i).val - i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the inversion sequence basis type of $\\rho$ is the ordered tuple\n$$\n\\operatorname{ISBT}(\\rho)=\\bigl(B_\\rho(k+m+j)\\bigr)_{j=0}^{m}.\n$$\nIts entries count lengths from $k+m$ through $k+2m$, including zero entries in that range.",
+      "id": "ordered-basis-type",
+      "lean_fragment": "  let m := testartQ3Mdd pattern\n  (List.range (m + 1)).map (fun j => testartQ3MinimalCount pattern (k + m + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two patterns $\\rho$ and $\\rho'$, suppose $A_\\rho(n)=A_{\\rho'}(n)$ for every $n\\ge 0$, so that the patterns are Wilf-equivalent for inversion sequences. Must $\\operatorname{ISBT}(\\rho)=\\operatorname{ISBT}(\\rho')$? Prove or disprove the implication.",
+      "id": "wilf-equivalence-implies-equal-basis-types",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k l : ℕ) (ρ : TestartQ3Word k) (ρ' : TestartQ3Word l),\n    0 < k → 0 < l → testartQ3IsCayley ρ → testartQ3IsCayley ρ' →\n    (∀ n : ℕ, testartQ3AvoidanceCount ρ n = testartQ3AvoidanceCount ρ' n) →\n    testartQ3BasisType ρ = testartQ3BasisType ρ'",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4a834eb56e3b5e23bb4f1d8614b8a5003304fd5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents Cayley patterns and inversion sequences as finite words. It states that all-length equality of avoidance counts implies equality of the two ordered lists of minimal-containing counts, including zero entries on each pattern’s prescribed interval.",
+      "credit": "Benjamin Testart posed Question 3 and defined the basis type in arXiv:2602.12130v2. Corollary 7, Proposition 11 and Table 2 give bounds, a special-case enumeration and finite data. The paragraph preceding the question cites the classifications by Corteel, Martinez, Savage and Weselcouch and by Hong and Li.",
+      "motivation": "Testart observed that the known Wilf-equivalent pairs of patterns of length at most four have equal basis types. Question 3 asks whether the counts of avoiders at all lengths determine the counts of minimal containing inversion sequences at the offsets of the basis type for arbitrary patterns.",
+      "statement": "For a pattern $\\rho$ of length $k$, write\n$$\nA_\\rho(n)=\\#\\{\\sigma\\in I_n:\\rho\\not\\preceq\\sigma\\}.\n$$\nA $\\rho$-minimal inversion sequence is a Cayley permutation $\\sigma\\in I_n$ with $\\rho\\preceq\\sigma$ for which there is no shorter Cayley inversion sequence $\\tau$ with $\\rho\\preceq\\tau\\preceq\\sigma$. Write $B_\\rho(n)$ for the number of $\\rho$-minimal inversion sequences of length $n$.\n\nWith $m=\\operatorname{mdd}(\\rho)=\\max_{1\\le i\\le k}(\\rho_i-i+1)$, the inversion sequence basis type of $\\rho$ is the ordered tuple\n$$\n\\operatorname{ISBT}(\\rho)=\\bigl(B_\\rho(k+m+j)\\bigr)_{j=0}^{m}.\n$$\nIts entries count lengths from $k+m$ through $k+2m$, including zero entries in that range.\n\nFor any two patterns $\\rho$ and $\\rho'$, suppose $A_\\rho(n)=A_{\\rho'}(n)$ for every $n\\ge 0$, so that the patterns are Wilf-equivalent for inversion sequences. Must $\\operatorname{ISBT}(\\rho)=\\operatorname{ISBT}(\\rho')$? Prove or disprove the implication.",
+      "title": "Does Wilf equivalence determine inversion sequence basis type? (Testart, Question 3)"
+    },
+    "zh": {
+      "contribution": "Lean 用有限序列表示 Cayley 模式和逆序序列，将原题固定为从各长度规避计数相等推出两份有序基类型相等的命题。基类型按各模式自身的长度区间统计，并保留计数为零的项。",
+      "credit": "Benjamin Testart 在 arXiv:2602.12130v2 中提出问题 3 并定义基类型。推论 7、命题 11 和表 2 分别给出长度界、特例计数和有限计算。题目前一段引用 Corteel、Martinez、Savage、Weselcouch 以及 Hong、Li 的分类结果。",
+      "motivation": "Testart 根据已有分类观察到，长度至多为 4 的已知 Wilf 等价模式具有相同的基类型。问题 3 询问，对任意模式，所有长度的规避计数能否决定基类型中各个偏移对应的极小包含逆序序列个数。",
+      "statement": "设模式 $\\rho$ 的长度为 $k$，记\n$$\nA_\\rho(n)=\\#\\{\\sigma\\in I_n:\\rho\\not\\preceq\\sigma\\}.\n$$\n若 Cayley 排列 $\\sigma\\in I_n$ 满足 $\\rho\\preceq\\sigma$，且不存在更短的 Cayley 逆序序列 $\\tau$ 使 $\\rho\\preceq\\tau\\preceq\\sigma$，就称 $\\sigma$ 为 $\\rho$-极小逆序序列。记 $B_\\rho(n)$ 为长度为 $n$ 的 $\\rho$-极小逆序序列的个数。\n\n令 $m=\\operatorname{mdd}(\\rho)=\\max_{1\\le i\\le k}(\\rho_i-i+1)$。$\\rho$ 的逆序序列基类型是有序元组\n$$\n\\operatorname{ISBT}(\\rho)=\\bigl(B_\\rho(k+m+j)\\bigr)_{j=0}^{m}.\n$$\n各项依次统计长度从 $k+m$ 到 $k+2m$ 的个数，区间内的零项也保留。\n\n任取两个模式 $\\rho$ 与 $\\rho'$。假设对每个 $n\\ge0$ 都有 $A_\\rho(n)=A_{\\rho'}(n)$，即两者关于逆序序列 Wilf 等价。是否必有 $\\operatorname{ISBT}(\\rho)=\\operatorname{ISBT}(\\rho')$？请证明或否证这个蕴涵。",
+      "title": "Wilf 等价是否决定逆序序列基类型？（Testart 问题 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061236-1B3E-TestartQuestionThreeWilfEquivalenceBasisTypes",
+  "review_scope": {
+    "boundary_cases": "I_0 consists of one empty word and every allowed pattern avoids containment in it. A basis type with maximum diagonal difference zero has one slot. Every length in the prescribed interval has a slot, including lengths with zero minimal sequences.",
+    "correspondence": {
+      "conclusion": "The conclusion is equality of the ordered lists of minimal-sequence counts, each calculated at the inclusive offsets from zero to that pattern’s maximum diagonal difference.",
+      "correspondence": "Zero-based finite indices encode the one-based inversion bounds and containment positions. The first pattern entry makes the signed diagonal maximum nonnegative, so clipping individual negative terms does not change it. Shorter Cayley containment exactly expresses strict order minimality.",
+      "definitions": "Sections 1.1 and 1.2 fix inversion sequences, containment and nonempty Cayley patterns. Section 2 gives diagonal difference and Definition 3 gives minimality. Section 5.2 specifies the ordered counts and their length interval.",
+      "hypotheses": "The universal domain consists of all pairs of nonempty Cayley patterns, with their lengths independently bound. The antecedent equates their avoidance counts for every natural length, including zero.",
+      "reviewer": "site-review-nWIgsrt3j0bNxzLN7Gq1QguyACuFKh1_dQv39BL8CW0",
+      "scope": "The target covers the full inversion-sequence implication of Question 3. Its source is distinct from the type-C bijections in Question 1, the longest-minimal-length question in Question 2 and the ascent-sequence conjecture on printed pages 18 and 19.",
+      "source_statement": "Question 3 on printed page 17 asks whether two patterns that are Wilf-equivalent for inversion sequences always have the same inversion sequence basis type."
+    },
+    "dependencies": "The target imports Mathlib and defines the required predicates and counts on finite words. Classical decidability is used for counting. The target statement does not rely on a bounded classification or on a known solution.",
+    "domains": "Pattern lengths are positive naturals and independent. Counting lengths are all naturals. Inversion sequences of length n have entries bounded by their zero-based positions and hence by n minus one, so the finite carrier is exhaustive.",
+    "nonvacuity": "The length-one zero pattern is Cayley and positive in length. Pairing it with itself satisfies equality of its avoidance counts at all lengths and gives a one-entry basis list.",
+    "preparer": "site-publication-b4a834eb56e3b5e23bb4f1d8614b8a5003304fd5",
+    "reviewer": "site-review-nWIgsrt3j0bNxzLN7Gq1QguyACuFKh1_dQv39BL8CW0",
+    "source_sha256": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0",
+    "target_digest": "36da5686fb9ff538c2c2fe6f74b9bd07da7bfab377d2fe7f74faeb107f40240d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Testart"
+    ],
+    "locator": "§7, Question 3 and the preceding paragraph, printed p. 17. The basis type is defined in §5.2, printed p. 14.",
+    "path": "README.md",
+    "prior_credit": "Testart gives the length bounds in Corollary 7 and counts the minimal inversion sequences by length for patterns with $\\rho_1=\\operatorname{mdd}(\\rho)$ in Proposition 11. Table 2 records basis types computed for patterns of lengths $1$ through $5$. Before Question 3, Testart reports agreement of basis types for known Wilf-equivalent patterns of length at most $4$, drawing on the length-three classification and the nearly complete length-four classification cited as references [5] and [7].",
+    "revision": "b4a834eb56e3b5e23bb4f1d8614b8a5003304fd5",
+    "sha256": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0"
+  },
+  "source_digest": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0",
+  "sources": {
+    "README.md": {
+      "sha256": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A word of length n with values in {0, ..., n - 1}. -/\nabbrev TestartQ3Word (n : ℕ) := Fin n → Fin n\n\ndef testartQ3IsCayley {n : ℕ} (word : TestartQ3Word n) : Prop :=\n  ∀ i j : Fin n, j ≤ word i → ∃ h : Fin n, word h = j\n\n/-- Positions are zero-based, so the entry at i may be at most i. -/\ndef testartQ3IsInversion {n : ℕ} (word : TestartQ3Word n) : Prop :=\n  ∀ i : Fin n, word i ≤ i\n\n/-- The selected subsequence has the same weak order of values as the pattern. -/\ndef testartQ3Contains {k n : ℕ} (pattern : TestartQ3Word k) (word : TestartQ3Word n) :\n    Prop :=\n  ∃ positions : Fin k → Fin n, StrictMono positions ∧\n    ∀ i j : Fin k, pattern i ≤ pattern j ↔ word (positions i) ≤ word (positions j)\n\ndef testartQ3IsMinimal {k n : ℕ} (pattern : TestartQ3Word k) (word : TestartQ3Word n) :\n    Prop :=\n  testartQ3IsInversion word ∧ testartQ3IsCayley word ∧ testartQ3Contains pattern word ∧\n    ¬ ∃ (m : ℕ) (shorter : TestartQ3Word m),\n      m < n ∧ testartQ3IsInversion shorter ∧ testartQ3IsCayley shorter ∧\n        testartQ3Contains pattern shorter ∧ testartQ3Contains shorter word\n\n/-- For a nonempty word the first position ensures the signed maximum is nonnegative. -/\ndef testartQ3Mdd {k : ℕ} (pattern : TestartQ3Word k) : ℕ :=\n  Finset.univ.sup (fun i : Fin k => (pattern i).val - i.val)\n\nnoncomputable def testartQ3AvoidanceCount {k : ℕ} (pattern : TestartQ3Word k) (n : ℕ) :\n    ℕ := by\n  classical\n  exact (Finset.univ.filter (fun word : TestartQ3Word n =>\n    testartQ3IsInversion word ∧ ¬ testartQ3Contains pattern word)).card\n\nnoncomputable def testartQ3MinimalCount {k : ℕ} (pattern : TestartQ3Word k) (n : ℕ) :\n    ℕ := by\n  classical\n  exact (Finset.univ.filter (fun word : TestartQ3Word n =>\n    testartQ3IsMinimal pattern word)).card\n\nnoncomputable def testartQ3BasisType {k : ℕ} (pattern : TestartQ3Word k) : List ℕ :=\n  let m := testartQ3Mdd pattern\n  (List.range (m + 1)).map (fun j => testartQ3MinimalCount pattern (k + m + j))\n\n/-- Testart, arXiv:2602.12130v2, Question 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k l : ℕ) (ρ : TestartQ3Word k) (ρ' : TestartQ3Word l),\n    0 < k → 0 < l → testartQ3IsCayley ρ → testartQ3IsCayley ρ' →\n    (∀ n : ℕ, testartQ3AvoidanceCount ρ n = testartQ3AvoidanceCount ρ' n) →\n    testartQ3BasisType ρ = testartQ3BasisType ρ'\n",
+    "state": "preparing",
+    "target_digest": "36da5686fb9ff538c2c2fe6f74b9bd07da7bfab377d2fe7f74faeb107f40240d"
+  },
+  "target_id": "proposition"
+}

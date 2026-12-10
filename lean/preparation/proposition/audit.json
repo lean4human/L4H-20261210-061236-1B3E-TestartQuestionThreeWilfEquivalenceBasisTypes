@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-length function vacuously satisfies downward closure and the target excludes it as a pattern by the positive-length hypotheses. Repetition is allowed even at positive lengths.",
+      "clause": "pattern-domain",
+      "conclusion": "Every source pattern fits the bounded word carrier, and each positive-length word that satisfies the Cayley predicate represents a source pattern.",
+      "definitions": "Downward closure of the finite nonempty image makes it an initial interval from zero to its maximum. A Cayley word with k entries has maximum at most k minus one because every value through its maximum is attained.",
+      "dependencies": "The carrier uses finite natural indices and values. The Cayley predicate depends only on value order and existence of a position attaining each smaller value.",
+      "hypotheses": "The frozen statement explicitly requires both lengths to be positive and both words to be Cayley. It places the inversion-sequence condition on the counted sequences.",
+      "nonvacuity": "The word of length one with its only entry equal to zero satisfies the range, positivity and downward-closure requirements.",
+      "quantifiers": "Question 3 ranges over both patterns universally. The target binds both word lengths independently and applies the positive-length and Cayley hypotheses to each word.",
+      "scope_and_credit": "Testart states the Cayley convention on printed pages 1 and 2. The finite carrier and downward-closure test are the formalization of that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero length there is exactly one empty function and there are no position constraints. At positive lengths the first position necessarily has value zero.",
+      "clause": "inversion-sequence-domain",
+      "conclusion": "The predicate selects exactly the sequences in the source set I_n at each length, with the original natural entries and their order preserved.",
+      "definitions": "At source position i the upper bound is strict. Lean position i minus one has a weak upper bound of i minus one, and the Fin-valued entry guarantees nonnegativity.",
+      "dependencies": "The condition uses finite indexing and natural order. It serves as the ambient filter in avoidance and as one condition for minimal containment.",
+      "hypotheses": "Every source inversion-sequence entry is at most n minus one, so the finite carrier contains every such sequence. Cayley closure is a separate condition in the minimal count.",
+      "nonvacuity": "The all-zero sequence satisfies the coordinate bound for each length. The corresponding length-zero case is the unique empty sequence.",
+      "quantifiers": "At each natural length n the bound is imposed at every position. The ambient count also includes the length n equal to zero.",
+      "scope_and_credit": "Testart defines I_n for all n at the start of Section 1.1 on printed page 1. The frozen README makes the empty-sequence case explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the pattern is longer than the ambient word, no strictly increasing map of the required finite sets exists. This includes an empty ambient word for a nonempty pattern.",
+      "clause": "pattern-containment",
+      "conclusion": "The selected entries have the same relative order, including ties, as the pattern, which is the source criterion for an occurrence.",
+      "definitions": "StrictMonotonicity encodes a subsequence in increasing index order. Testing weak order in both index orders preserves equalities as well as strict comparisons.",
+      "dependencies": "Containment depends on finite index order and comparisons of values. Its negation is the avoidance condition and it appears in both comparisons of minimality.",
+      "hypotheses": "The patterns actually used are nonempty. Any shorter-word witness in the minimality test contains the given nonempty pattern and therefore also has positive length.",
+      "nonvacuity": "Selecting every position in its original order witnesses containment of a pattern in itself. The definition also accepts repeated entries in both words.",
+      "quantifiers": "A single increasing position map is chosen existentially. The weak-order equivalence then holds universally for every ordered pair of pattern indices.",
+      "scope_and_credit": "Section 1.1 defines occurrences by relative order and gives a repeated-value example. Section 2 introduces the containment order and the reduction operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero length the single empty sequence avoids any permitted pattern. The same automatic avoidance holds for every inversion sequence shorter than the pattern.",
+      "clause": "avoidance-count",
+      "conclusion": "The finite cardinality equals the size of the source avoidance class at that length, as used in the definition of Wilf equivalence on printed page 17.",
+      "definitions": "The predicate combines the inversion bound with the negation of pattern containment. Taking the cardinality counts sequences individually.",
+      "dependencies": "This count uses the inversion predicate and the negation of the occurrence predicate over the finite word space, with classical decidability to form the filter.",
+      "hypotheses": "The counted word must satisfy the inversion bound and avoid the given pattern. The Cayley condition applies to the proposition’s patterns and to the minimal basis elements.",
+      "nonvacuity": "For example, the empty sequence contributes to the avoidance count for every allowed pattern, and the identity pair of patterns satisfies equality of the counts.",
+      "quantifiers": "For each fixed pattern and natural length the finite filter ranges over every word of that length. The final hypothesis compares the resulting counts at every length.",
+      "scope_and_credit": "Testart defines avoidance in Section 1.1 and uses all lengths in the paragraph before Question 3. The symbol A_rho names that count in the frozen exposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no empty witness because it cannot contain the nonempty pattern. Equal-length occurrences do not yield strict predecessors among Cayley words.",
+      "clause": "minimal-containing-sequence",
+      "conclusion": "A strictly smaller element in the source partial order is exactly a shorter Cayley inversion sequence containing the pattern and contained in the tested word.",
+      "definitions": "Definition 3 takes minimal elements in the Cayley inversion sequences containing the pattern. Within Cayley words, equal length and containment force equality by uniqueness of reduction.",
+      "dependencies": "This definition uses finite-word containment, the inversion bound and Cayley closure. The equivalence to order minimality uses the uniqueness of Cayley reduction in Section 2.",
+      "hypotheses": "The tested word is Cayley, is an inversion sequence and contains the pattern. A witness must also have these three properties and occur in the tested word.",
+      "nonvacuity": "For the pattern consisting of a single zero, the one-entry inversion sequence consisting of zero satisfies the three membership conditions and has no shorter witness.",
+      "quantifiers": "The tested word is fixed. The negated existential rules out every shorter length and every word of that length that could witness failure of minimality.",
+      "scope_and_credit": "Testart gives the partial-order definition on printed page 4. The subsequent criterion with any shorter inversion sequence is equivalent because reducing such a witness preserves its containment relations and the inversion bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length smaller than the pattern length gives cardinality zero. An empty class at a length inside the prescribed interval also gives zero.",
+      "clause": "minimal-count",
+      "conclusion": "The result is the length-n coefficient of the counting sequence in Section 5.2. It is indexed by the length of the counted word.",
+      "definitions": "The filter selects exactly the words satisfying the minimality predicate. Its cardinality is a natural number and counts each selected word once.",
+      "dependencies": "The count uses the finite word carrier and the full minimality test. Classical decidability supplies the predicate required by the finite filter.",
+      "hypotheses": "Each counted word satisfies the full minimality condition, including inversion, Cayley closure and pattern containment. The filter is defined even when no candidate passes.",
+      "nonvacuity": "For the one-entry zero pattern the unique length-one inversion sequence is minimal, so that length contributes one.",
+      "quantifiers": "For a fixed pattern and natural length n, the count tests each candidate word in the finite word space of that length.",
+      "scope_and_credit": "Testart defines the basis type using the counts by length in Section 5.2. The symbol B_rho labels the individual coefficients in the frozen text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the pattern itself is an inversion sequence every clipped term is zero. The artificial empty-word supremum is immaterial because both patterns have positive length.",
+      "clause": "maximum-diagonal-difference",
+      "conclusion": "The finite supremum of the clipped terms equals the signed maximum in the paper on all patterns quantified by the target.",
+      "definitions": "A source index i corresponds to the Lean index i minus one, so the signed term is entry minus the zero-based index. Natural subtraction clips negative terms to zero.",
+      "dependencies": "The definition uses Fin indices and natural values, natural subtraction and the finite supremum. The indexing correction uses the nonempty pattern condition.",
+      "hypotheses": "The first position exists and its entry is nonnegative. Hence the signed maximum is nonnegative and clipping negative summands cannot change it.",
+      "nonvacuity": "For the one-entry pattern zero, the maximum is zero. For the Cayley pattern 10 its first entry gives maximum one, so the maximum can be positive.",
+      "quantifiers": "For each pattern the maximum uses every one of its k positions, with no separate restriction on where the value is attained.",
+      "scope_and_credit": "Testart defines maximum diagonal difference and observes that it is nonnegative in Section 2 on printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to zero there is a single entry at length k. For positive m the last entry is at length k plus twice m and remains present even if it is zero.",
+      "clause": "ordered-basis-type",
+      "conclusion": "The resulting list is the ordered basis type. List equality compares both the number of entries and the sequence of values at aligned offsets.",
+      "definitions": "The entry at offset j is the count of minimal containing inversion sequences of absolute length k plus m plus j.",
+      "dependencies": "The construction depends on maximum diagonal difference, the count of minimal sequences at a fixed length, and the ordinary range and map operations on lists.",
+      "hypotheses": "The interval is inclusive at both ends, and list mapping retains entries whose counts vanish. The order is by increasing absolute length within each list.",
+      "nonvacuity": "The offset range always contains zero and therefore the defined list has at least one entry for every allowed pattern.",
+      "quantifiers": "Each pattern uses its own length k and its own maximum diagonal difference m. The list visits every integer offset from zero through m exactly once.",
+      "scope_and_credit": "The explicit definition in Section 5.2 and the bounds of Corollary 7 give the interval. In the 0312 example k is 4 and m is 2, so the printed absolute lengths 4 through 6 should read 6 through 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis includes n equal to zero and allows coincident patterns and unequal input lengths. The basis-type definition also covers the zero diagonal difference case.",
+      "clause": "wilf-equivalence-implies-equal-basis-types",
+      "conclusion": "The target concludes equality of the two ordered basis-type lists from the all-length equality of avoidance counts. The implication is registered in the direction asked in Question 3.",
+      "definitions": "Wilf equivalence is equality of inversion-sequence avoidance counts at every natural length. The basis type is the ordered list of minimal-sequence counts on the prescribed interval.",
+      "dependencies": "The proposition uses the avoidance count, the basis-type list and both Cayley filters. The observations for short patterns supply context and do not appear as premises.",
+      "hypotheses": "Both patterns are nonempty and Cayley, and the two avoidance counts agree for every natural n. There is no imposed relation between the lengths of the patterns.",
+      "nonvacuity": "A pattern paired with itself satisfies the all-length equality and gives a concrete instance of the antecedent. The source asks about all pairs.",
+      "quantifiers": "The lengths and the two patterns are universally and independently bound. The inner universal quantifier over avoidance lengths belongs to the antecedent of the implication.",
+      "scope_and_credit": "Benjamin Testart asks this implication in Question 3 on printed page 17. The preceding observations draw on references 5 and 7. The fixed tree-bijection theorem addresses Question 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f179507df550835dbb460bc5132a86f9f0a43e86f8df5c1496eeb16bea76324e",
+  "repository": "lean4human/L4H-20261210-061236-1B3E-TestartQuestionThreeWilfEquivalenceBasisTypes",
+  "reviewer_operation": "site-review-nWIgsrt3j0bNxzLN7Gq1QguyACuFKh1_dQv39BL8CW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause anchors cover the complete frozen statement and assumptions for Question 3. Sections 1.1 and 1.2 give the inversion and pattern domains and occurrence relation. Section 2 gives maximum diagonal difference and order minimality. Section 5.2 and Corollary 7 fix the inclusive interval and ordered counts. Section 7 gives the all-length Wilf hypothesis and the direction of the requested implication. The 0312 example has a length-label slip, and the explicit definition and Corollary 7 determine the interval used by the target. Testart’s special cases and finite observations are credited as context for the full implication.",
+  "source_digest": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0",
+  "target_id": "proposition"
+}
