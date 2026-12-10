@@ -24,6 +24,30 @@
           "value": "这个蕴涵检验所有长度上的规避计数能否决定基类型中每一项的极小逆序序列计数。"
         }
       },
+      "review": {
+        "boundary_cases": "I_0 consists of one empty word and every allowed pattern avoids containment in it. A basis type with maximum diagonal difference zero has one slot. Every length in the prescribed interval has a slot, including lengths with zero minimal sequences.",
+        "correspondence": {
+          "conclusion": "The conclusion is equality of the ordered lists of minimal-sequence counts, each calculated at the inclusive offsets from zero to that pattern’s maximum diagonal difference.",
+          "correspondence": "Zero-based finite indices encode the one-based inversion bounds and containment positions. The first pattern entry makes the signed diagonal maximum nonnegative, so clipping individual negative terms does not change it. Shorter Cayley containment exactly expresses strict order minimality.",
+          "definitions": "Sections 1.1 and 1.2 fix inversion sequences, containment and nonempty Cayley patterns. Section 2 gives diagonal difference and Definition 3 gives minimality. Section 5.2 specifies the ordered counts and their length interval.",
+          "hypotheses": "The universal domain consists of all pairs of nonempty Cayley patterns, with their lengths independently bound. The antecedent equates their avoidance counts for every natural length, including zero.",
+          "reviewer": "site-review-nWIgsrt3j0bNxzLN7Gq1QguyACuFKh1_dQv39BL8CW0",
+          "scope": "The target covers the full inversion-sequence implication of Question 3. Its source is distinct from the type-C bijections in Question 1, the longest-minimal-length question in Question 2 and the ascent-sequence conjecture on printed pages 18 and 19.",
+          "source_statement": "Question 3 on printed page 17 asks whether two patterns that are Wilf-equivalent for inversion sequences always have the same inversion sequence basis type."
+        },
+        "dependencies": "The target imports Mathlib and defines the required predicates and counts on finite words. Classical decidability is used for counting. The target statement does not rely on a bounded classification or on a known solution.",
+        "domains": "Pattern lengths are positive naturals and independent. Counting lengths are all naturals. Inversion sequences of length n have entries bounded by their zero-based positions and hence by n minus one, so the finite carrier is exhaustive.",
+        "evidence": {
+          "audit_sha256": "ea6427a4f9000146b06871feaf6e5d142f1fe4438b120e365f743a16cb34435a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f179507df550835dbb460bc5132a86f9f0a43e86f8df5c1496eeb16bea76324e"
+        },
+        "nonvacuity": "The length-one zero pattern is Cayley and positive in length. Pairing it with itself satisfies equality of its avoidance counts at all lengths and gives a one-entry basis list.",
+        "preparer": "site-publication-b4a834eb56e3b5e23bb4f1d8614b8a5003304fd5",
+        "reviewer": "site-review-nWIgsrt3j0bNxzLN7Gq1QguyACuFKh1_dQv39BL8CW0",
+        "source_sha256": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0",
+        "target_digest": "36da5686fb9ff538c2c2fe6f74b9bd07da7bfab377d2fe7f74faeb107f40240d"
+      },
       "source": {
         "authors": [
           "Benjamin Testart"
@@ -34,7 +58,7 @@
         "revision": "b4a834eb56e3b5e23bb4f1d8614b8a5003304fd5",
         "sha256": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36da5686fb9ff538c2c2fe6f74b9bd07da7bfab377d2fe7f74faeb107f40240d"
     }
   }
