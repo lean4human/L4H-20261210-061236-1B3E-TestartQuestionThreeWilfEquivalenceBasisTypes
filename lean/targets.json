@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061236-1B3E-TestartQuestionThreeWilfEquivalenceBasisTypes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a pattern $\\rho$ of length $k$, write\n$$\nA_\\rho(n)=\\#\\{\\sigma\\in I_n:\\rho\\not\\preceq\\sigma\\}.\n$$\nA $\\rho$-minimal inversion sequence is a Cayley permutation $\\sigma\\in I_n$ with $\\rho\\preceq\\sigma$ for which there is no shorter Cayley inversion sequence $\\tau$ with $\\rho\\preceq\\tau\\preceq\\sigma$. Write $B_\\rho(n)$ for the number of $\\rho$-minimal inversion sequences of length $n$.\n\nWith $m=\\operatorname{mdd}(\\rho)=\\max_{1\\le i\\le k}(\\rho_i-i+1)$, the inversion sequence basis type of $\\rho$ is the ordered tuple\n$$\n\\operatorname{ISBT}(\\rho)=\\bigl(B_\\rho(k+m+j)\\bigr)_{j=0}^{m}.\n$$\nIts entries count lengths from $k+m$ through $k+2m$, including zero entries in that range.\n\nFor any two patterns $\\rho$ and $\\rho'$, suppose $A_\\rho(n)=A_{\\rho'}(n)$ for every $n\\ge 0$, so that the patterns are Wilf-equivalent for inversion sequences. Must $\\operatorname{ISBT}(\\rho)=\\operatorname{ISBT}(\\rho')$? Prove or disprove the implication.",
+          "title": "Does Wilf equivalence determine inversion sequence basis type? (Testart, Question 3)",
+          "value": "The implication asks whether the full avoidance counts determine how many minimal containing inversion sequences occur at each offset in the basis type."
+        },
+        "zh": {
+          "statement": "设模式 $\\rho$ 的长度为 $k$，记\n$$\nA_\\rho(n)=\\#\\{\\sigma\\in I_n:\\rho\\not\\preceq\\sigma\\}.\n$$\n若 Cayley 排列 $\\sigma\\in I_n$ 满足 $\\rho\\preceq\\sigma$，且不存在更短的 Cayley 逆序序列 $\\tau$ 使 $\\rho\\preceq\\tau\\preceq\\sigma$，就称 $\\sigma$ 为 $\\rho$-极小逆序序列。记 $B_\\rho(n)$ 为长度为 $n$ 的 $\\rho$-极小逆序序列的个数。\n\n令 $m=\\operatorname{mdd}(\\rho)=\\max_{1\\le i\\le k}(\\rho_i-i+1)$。$\\rho$ 的逆序序列基类型是有序元组\n$$\n\\operatorname{ISBT}(\\rho)=\\bigl(B_\\rho(k+m+j)\\bigr)_{j=0}^{m}.\n$$\n各项依次统计长度从 $k+m$ 到 $k+2m$ 的个数，区间内的零项也保留。\n\n任取两个模式 $\\rho$ 与 $\\rho'$。假设对每个 $n\\ge0$ 都有 $A_\\rho(n)=A_{\\rho'}(n)$，即两者关于逆序序列 Wilf 等价。是否必有 $\\operatorname{ISBT}(\\rho)=\\operatorname{ISBT}(\\rho')$？请证明或否证这个蕴涵。",
+          "title": "Wilf 等价是否决定逆序序列基类型？（Testart 问题 3）",
+          "value": "这个蕴涵检验所有长度上的规避计数能否决定基类型中每一项的极小逆序序列计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Testart"
+        ],
+        "locator": "§7, Question 3 and the preceding paragraph, printed p. 17. The basis type is defined in §5.2, printed p. 14.",
+        "path": "README.md",
+        "prior_credit": "Testart gives the length bounds in Corollary 7 and counts the minimal inversion sequences by length for patterns with $\\rho_1=\\operatorname{mdd}(\\rho)$ in Proposition 11. Table 2 records basis types computed for patterns of lengths $1$ through $5$. Before Question 3, Testart reports agreement of basis types for known Wilf-equivalent patterns of length at most $4$, drawing on the length-three classification and the nearly complete length-four classification cited as references [5] and [7].",
+        "revision": "b4a834eb56e3b5e23bb4f1d8614b8a5003304fd5",
+        "sha256": "a745adca723e79388b65c0bb003238a07959723f7821b0ec8e2f0503b35402b0"
+      },
+      "state": "preparing",
+      "target_digest": "36da5686fb9ff538c2c2fe6f74b9bd07da7bfab377d2fe7f74faeb107f40240d"
+    }
+  }
 }
